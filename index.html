@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Biblioteca - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-box">
+            <h1>📚 Minha Biblioteca</h1>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="form-section">
+                <h2>Login</h2>
+                <form id="loginFormElement">
+                    <div class="input-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" required placeholder="O teu username">
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="A tua password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+                <p class="toggle-text">Não tens conta? <a href="#" id="showRegister">Regista-te</a></p>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerForm" class="form-section" style="display: none;">
+                <h2>Registo</h2>
+                <form id="registerFormElement">
+                    <div class="input-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" required placeholder="Escolhe um username">
+                    </div>
+                    <div class="input-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required placeholder="Escolhe uma password">
+                    </div>
+                    <div class="input-group">
+                        <label for="regPasswordConfirm">Confirmar Password</label>
+                        <input type="password" id="regPasswordConfirm" required placeholder="Repete a password">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Criar Conta</button>
+                </form>
+                <p class="toggle-text">Já tens conta? <a href="#" id="showLogin">Faz login</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+</body>
+</html>

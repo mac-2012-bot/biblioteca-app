@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Biblioteca - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h2>📚 Minha Biblioteca</h2>
+        </div>
+        <div class="nav-links">
+            <span id="userDisplay"></span>
+            <button id="exportBtn" class="btn btn-secondary">📥 Exportar</button>
+            <label class="btn btn-secondary">
+                📤 Importar
+                <input type="file" id="importBtn" accept=".json" style="display: none;">
+            </label>
+            <button id="logoutBtn" class="btn btn-danger">Sair</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="stats-bar">
+            <div class="stat-card">
+                <h3 id="totalBooks">0</h3>
+                <p>Total de Livros</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalAuthors">0</h3>
+                <p>Autores</p>
+            </div>
+        </div>
+
+        <div class="actions-bar">
+            <button id="addBookBtn" class="btn btn-primary">➕ Adicionar Livro</button>
+            <input type="text" id="searchInput" placeholder="🔍 Pesquisar livros...">
+        </div>
+
+        <div id="booksList" class="books-grid"></div>
+    </div>
+
+    <!-- Modal Add/Edit Book -->
+    <div id="bookModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Adicionar Livro</h2>
+            <form id="bookForm">
+                <input type="hidden" id="bookId">
+                <div class="input-group">
+                    <label for="bookTitle">Título *</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="input-group">
+                    <label for="bookAuthor">Autor *</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="input-group">
+                    <label for="bookISBN">ISBN</label>
+                    <input type="text" id="bookISBN" placeholder="Opcional">
+                </div>
+                <div class="input-group">
+                    <label for="bookYear">Ano</label>
+                    <input type="number" id="bookYear" placeholder="Opcional">
+                </div>
+                <div class="input-group">
+                    <label for="bookDescription">Descrição</label>
+                    <textarea id="bookDescription" rows="3" placeholder="Breve descrição do livro..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="bookContent">Conteúdo TXT</label>
+                    <textarea id="bookContent" rows="8" placeholder="Cole aqui o conteúdo do livro (texto)..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal View Book -->
+    <div id="viewModal" class="modal" style="display: none;">
+        <div class="modal-content modal-large">
+            <span class="close-view">&times;</span>
+            <div id="viewBookContent"></div>
+        </div>
+    </div>
+
+    <script src="js/books.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
